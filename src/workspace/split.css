@@ -1,0 +1,38 @@
+#cfr-workspace {
+  & .cfr-divider {
+    display: grid;
+    place-items: center;
+    cursor: col-resize;
+    touch-action: none;
+    user-select: none;
+    &::before {
+      content: "";
+      width: 2px;
+      height: 20px;
+      border-radius: 4px;
+      background: #505762;
+    }
+    &:is(:hover, :active, :focus-visible)::before { background: #68afff; }
+  }
+  @media (width > 760px) {
+    & .cfr-layout:has(> .cfr-divider) {
+      gap: 0;
+      grid-template-columns: calc((100% - 8px) * var(--cfr-width)) 8px minmax(0, 1fr);
+    }
+  }
+  @media (width <= 760px) {
+    & .cfr-layout > .cfr-divider { display: none; }
+  }
+  & .cfr-right:has(> .cfr-divider) {
+    gap: 0;
+    & > .cfr-divider {
+      flex: 0 0 8px;
+      cursor: row-resize;
+      &::before { width: 20px; height: 2px; }
+      &:has(+ .cfr-collapsed) { visibility: hidden; }
+    }
+    & > .cfr-cases:not(.cfr-collapsed) {
+      flex-basis: calc(100% * (1 - var(--cfr-height)));
+    }
+  }
+}

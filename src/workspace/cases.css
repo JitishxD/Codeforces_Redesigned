@@ -1,0 +1,64 @@
+#cfr-workspace {
+  & .cfr-cases {
+    flex: none;
+  }
+  & .cfr-case-list {
+    @apply overflow-x-auto;
+    min-width: 76px;
+    padding-left: 8px;
+    border-left: 1px solid #41454d;
+    scrollbar-width: thin;
+  }
+  & .cfr-cases .cfr-bar button[aria-pressed] { padding: 4px 8px; font-size: 13px; }
+  & .cfr-cases .cfr-bar button[aria-pressed="true"] { color: white; font-weight: 600; }
+  & .cfr-case-list button[aria-pressed="true"] { background: #3b4049; }
+  & .cfr-cases [hidden] { display: none !important; }
+  & .cfr-result {
+    padding: 12px;
+    color: #cdd6e3;
+    overflow: auto;
+    & pre { margin: 8px 0; padding: 8px 12px; background: #26292f; border-radius: 7px; color: #ebedf2; font: 13px/18px var(--mono); overflow: auto; }
+  }
+  & .cfr-error { color: #ff909a; }
+  & .cfr-collapse {
+    @apply ml-auto;
+  }
+  & .cfr-collapsed {
+    flex-basis: 36px;
+    & #cfr-values,
+    & .cfr-case-list, & .cfr-add, & .cfr-result {
+      display: none;
+    }
+    & .cfr-collapse svg {
+      transform: rotate(180deg);
+    }
+  }
+  & #cfr-values {
+    @apply grid grid-cols-2 gap-3 p-3 min-h-0;
+    grid-template-rows: minmax(0, 1fr);
+    & > div {
+      @apply flex flex-col min-w-0;
+    }
+    & h3 {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      margin: 0 0 7px;
+    }
+    & pre, & textarea {
+      @apply overflow-auto m-0 px-3 py-2;
+      font: 14px/1.4 KaTeX_Typewriter, var(--mono);
+      color: #ebedf2;
+      background: #26292f;
+      border-radius: 7px;
+    }
+    & textarea { display: none; resize: none; border: 1px solid var(--line); min-width: 0; }
+    & .cfr-delete-case { display: none; align-self: start; background: none; border: 0; cursor: pointer; color: #ff9ca7; padding: 6px; }
+  }
+  & #cfr-values.cfr-edit-input {
+    flex: 1;
+    grid-template-columns: minmax(0, 1fr) auto;
+    & > div { display: none; }
+    & textarea, & .cfr-delete-case { display: block; }
+  }
+}

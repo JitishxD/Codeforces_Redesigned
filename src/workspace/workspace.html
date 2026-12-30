@@ -1,0 +1,133 @@
+<header class="cfr-nav">
+  <div class="cfr-trail">
+    <button class="cfr-back" aria-label="Go back" title="Go back">
+      <svg data-lucide="arrow-left"></svg>
+    </button>
+    <a href="/" class="cfr-logo" aria-label="Codeforces home">
+      <img width="26" height="26" alt="">
+      <span>Codeforces</span>
+    </a>
+    <a class="cfr-list"></a>
+    <span class="cfr-id"></span>
+  </div>
+  <div class="cfr-actions">
+    <a class="cfr-test" title="Run the selected input on Codeforces">
+      <svg data-lucide="play"></svg>
+      Run
+    </a>
+    <a class="cfr-submit" title="Submit this solution on Codeforces (Ctrl/⌘ + Enter)">
+      Submit
+      <svg data-lucide="arrow-up-right"></svg>
+    </a>
+  </div>
+  <div class="cfr-nav-tools">
+    <a class="cfr-profile" title="Open Codeforces profile"></a>
+    <button class="cfr-materials" popovertarget="cfr-links" aria-label="Contest materials">
+      <svg data-lucide="folder"></svg>
+      <span>Materials</span>
+    </button>
+    <div id="cfr-links" popover></div>
+    <button id="cfr-original" aria-label="Original view" title="Return to the original Codeforces page">
+      <svg data-lucide="panels-top-left"></svg>
+      <span>Original view</span>
+    </button>
+  </div>
+</header>
+<div class="cfr-layout">
+  <section class="cfr-panel cfr-left" aria-label="Problem">
+    <div class="cfr-bar">
+      <button class="cfr-show-description" aria-controls="cfr-description" aria-pressed="true">
+        <svg data-lucide="file-text" stroke="#64b5ff"></svg>
+        Description
+      </button>
+      <a class="cfr-editorial" title="Editorial">
+        <svg data-lucide="book-open" stroke="#ffc664"></svg>
+        <span>Editorial</span>
+      </a>
+      <a class="cfr-status">
+        <svg data-lucide="history" stroke="#ad9aff"></svg>
+        <span>Status</span>
+      </a>
+      <button class="cfr-show-submissions" aria-controls="cfr-history" aria-pressed="false">
+        <svg data-lucide="list-clock" stroke="#50d394"></svg>
+        Last submissions
+      </button>
+      <button class="cfr-notes" aria-controls="cfr-notepad" aria-pressed="false">
+        <svg data-lucide="square-pen" stroke="#ffb585"></svg>
+        Notes
+      </button>
+    </div>
+    <div id="cfr-description" class="cfr-description" tabindex="0" aria-label="Problem statement"></div>
+    <div id="cfr-history" hidden></div>
+    <section id="cfr-notepad" class="cfr-notepad" aria-label="Problem notes" hidden></section>
+  </section>
+  <div class="cfr-right">
+    <section class="cfr-panel cfr-code" aria-label="Code">
+      <div class="cfr-bar">
+        <h2>
+          <svg data-lucide="code-xml" stroke="#50d394"></svg>
+          Code
+        </h2>
+        <span class="cfr-saved" role="status">Loading editor…</span>
+        <span class="cfr-cursor"></span>
+        <button class="cfr-expand" aria-label="Expand editor" title="Expand editor" aria-pressed="false">
+          <svg data-lucide="maximize-2"></svg>
+          <svg data-lucide="minimize-2"></svg>
+        </button>
+      </div>
+      <div class="cfr-tools">
+        <select aria-label="Programming language"></select>
+        <button class="cfr-template" title="Edit starter template">Template</button>
+        <button class="cfr-format" aria-label="Format code" title="Reindent code (Alt+Shift+F)">
+          <svg data-lucide="list-indent-increase"></svg>
+        </button>
+        <button class="cfr-reset" aria-label="Reset editor" title="Reset editor to starter template">
+          <svg data-lucide="rotate-ccw"></svg>
+        </button>
+        <button class="cfr-copy" aria-label="Copy code">
+          <svg data-lucide="copy"></svg>
+          <span>Copy code</span>
+        </button>
+      </div>
+      <div class="cfr-editor"></div>
+    </section>
+    <section class="cfr-panel cfr-cases" aria-label="Sample test cases">
+      <div class="cfr-bar">
+        <button class="cfr-testcases" aria-pressed="true">
+          <svg data-lucide="square-check" stroke="#50d394"></svg>
+          Test cases
+        </button>
+        <button class="cfr-result-tab" aria-pressed="false">
+          <svg data-lucide="terminal"></svg>
+          Test result
+        </button>
+        <div class="cfr-case-list"></div>
+        <button class="cfr-add" aria-label="Add custom case" title="Add custom case">
+          <svg data-lucide="plus"></svg>
+        </button>
+        <button class="cfr-collapse" aria-label="Toggle test cases" aria-expanded="true" aria-controls="cfr-values">
+          <svg data-lucide="chevron-down"></svg>
+        </button>
+      </div>
+      <div id="cfr-values">
+        <div><h3>Input</h3><pre tabindex="0"></pre></div>
+        <div><h3>Expected output</h3><pre tabindex="0"></pre></div>
+        <textarea aria-label="Custom input" placeholder="Enter custom input" spellcheck="false"></textarea>
+        <button class="cfr-delete-case" aria-label="Delete custom case" title="Delete custom case">Delete case</button>
+      </div>
+      <div class="cfr-result" role="status" hidden>Run a test or submit a solution to see its status here.</div>
+    </section>
+  </div>
+</div>
+<dialog class="cfr-template-dialog" aria-labelledby="cfr-template-title">
+  <h2 id="cfr-template-title"></h2>
+  <p>Used for new problems in this browser. Existing drafts are kept.</p>
+  <textarea spellcheck="false" aria-label="Template code"></textarea>
+  <div role="status"></div>
+  <footer>
+    <button class="cfr-use-code">Use editor code</button>
+    <button class="cfr-default">Restore default</button>
+    <button class="cfr-cancel">Cancel</button>
+    <button class="cfr-save-template">Save template</button>
+  </footer>
+</dialog>

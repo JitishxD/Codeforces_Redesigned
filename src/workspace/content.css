@@ -1,0 +1,265 @@
+/* Keep Tailwind's reset and utilities off the rest of Codeforces. */
+@reference "tailwindcss";
+@import "../icons.css";
+@import "./split.css";
+@import "../notes/notes.css";
+@import "./statement.css";
+@import "../editor/editor.css";
+@import "./cases.css";
+@theme inline {
+  --spacing: 4px;
+}
+
+html:has(body > #cfr-workspace:not([hidden])) {
+  overflow: hidden;
+  & #body,
+  & .button-up {
+    display: none !important;
+  }
+}
+
+#cfr-open {
+  @apply fixed right-5 bottom-5 px-4 py-2 cursor-pointer;
+  z-index: 100;
+  border: 1px solid #45505b;
+  border-radius: 8px;
+  background: #202329;
+  color: white;
+  font: 600 14px system-ui;
+}
+
+#cfr-workspace {
+  --line: #32353b;
+  --muted: #b3bac4;
+  --surface: #1a1c20;
+  --bar: #22252a;
+  --mono: Consolas, "Liberation Mono", monospace;
+  @apply fixed inset-0 flex flex-col px-2 pb-2;
+  z-index: 100;
+  background: #101114;
+  color-scheme: dark;
+  color: #f2f3f6;
+  font:
+    13px/1.5 "Segoe UI",
+    system-ui,
+    sans-serif;
+  scrollbar-color: #4a4f58 transparent;
+  scrollbar-width: thin;
+
+  &[hidden] {
+    display: none;
+  }
+  & :focus-visible {
+    outline: 2px solid #68afff;
+    outline-offset: -2px;
+  }
+  & :is(.cfr-nav, .cfr-bar, .cfr-tools) :is(a, button, h2),
+  & .cfr-tools select {
+    @apply inline-flex items-center gap-1.5 whitespace-nowrap;
+    font: inherit;
+    font-weight: 500;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 4px 6px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition:
+      background-color 0.15s,
+      color 0.15s;
+  }
+  & :is(.cfr-nav, .cfr-bar, .cfr-tools) :is(a, button, select):hover {
+    color: white;
+    background-color: #353940;
+  }
+  & .cfr-nav {
+    @apply grid items-center gap-2 shrink-0;
+    grid-template-columns: 1fr auto 1fr;
+    height: 48px;
+  }
+  &[aria-busy] :is(.cfr-actions, .cfr-tools, .cfr-expand) { visibility: hidden; }
+  & :is(.cfr-trail, .cfr-actions, .cfr-tools, .cfr-bar, .cfr-case-list, .cfr-nav-tools) {
+    @apply flex items-center gap-1;
+  }
+  & .cfr-nav .cfr-logo {
+    @apply pl-1 pr-3;
+    color: white;
+    font-weight: 650;
+    font-size: 16px;
+    letter-spacing: -0.55px;
+  }
+  & .cfr-list::before {
+    content: "";
+    height: 18px;
+    border-left: 1px solid #42454c;
+    margin-right: 8px;
+  }
+  & .cfr-id {
+    font: 14px KaTeX_Typewriter, var(--mono);
+  }
+  & .cfr-id::before {
+    content: "/";
+    margin-right: 12px;
+    color: #777e88;
+  }
+  & .cfr-nav .cfr-actions a {
+    @apply px-3 py-1.5;
+    color: #e4e7eb !important;
+    background: #292c32;
+    font-weight: 600;
+  }
+  & .cfr-nav .cfr-actions a:hover {
+    background: #363a43;
+  }
+  & .cfr-nav .cfr-actions :is(.cfr-submit, .cfr-signin) {
+    color: #53d695 !important;
+    background: #292c32 !important;
+    &:hover { background: #363a43 !important; }
+  }
+  & .cfr-nav-tools {
+    justify-self: end;
+  }
+  & .cfr-nav .cfr-profile { max-width: 12ch; overflow: hidden; color: #a4c9ff; }
+  & :is(.cfr-contest-action, .time-limit) [role="tooltip"] {
+    display: none;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: #17191e;
+    color: #d9dde4;
+    font: 12px/1.5 "Segoe UI", system-ui, sans-serif;
+    white-space: pre-line;
+  }
+  & #cfr-links {
+    position: fixed;
+    inset: 48px 16px auto auto;
+    box-sizing: border-box;
+    max-height: calc(100dvh - 64px);
+    margin: 0;
+    padding: 6px;
+    max-width: min(340px, 90vw);
+    background: var(--bar);
+    border: 1px solid #454951;
+    border-radius: 9px;
+    box-shadow: 0 10px 35px #0006;
+    & a, & button { display: block; padding: 8px; white-space: normal; text-align: left; color: #d9dde4 !important; }
+    & > a { grid-column: 1 / -1; padding-inline: 14px; }
+    &:popover-open:has(.cfr-contest-action) {
+      display: grid;
+      width: 280px;
+      grid-template-columns: 32px 1fr;
+      align-items: center;
+      & > a { padding-left: 40px; }
+      & .cfr-contest-action { display: contents; }
+      & [aria-describedby] { @apply grid place-items-center; cursor: help; color: #95c4ff !important; }
+      & [role="tooltip"] { order: 1; grid-column: 1 / -1; }
+      & [aria-describedby]:hover ~ [role="tooltip"],
+      &:not(:has([aria-describedby]:hover)) [aria-describedby]:focus ~ [role="tooltip"] { display: block; }
+    }
+  }
+
+  & .cfr-left, & .cfr-cases { container-type: inline-size; }
+  & .cfr-layout {
+    @apply grid flex-1 min-h-0 gap-2;
+  }
+  & :is(.cfr-panel, .cfr-right) {
+    @apply flex flex-col min-h-0 min-w-0;
+  }
+  & .cfr-right {
+    @apply gap-2;
+  }
+  & .cfr-panel {
+    @apply overflow-hidden;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+  & .cfr-bar, & .cfr-tools {
+    @apply box-border shrink-0 px-1.5;
+    border-bottom: 1px solid var(--line);
+  }
+  & .cfr-bar {
+    @apply overflow-x-auto;
+    height: 36px;
+    background: var(--bar);
+    & h2 {
+      @apply m-0;
+      color: #f2f3f6;
+      cursor: default;
+      font-weight: 600;
+    }
+  }
+  & .cfr-left .cfr-bar button[aria-pressed="true"] {
+    color: white;
+    font-weight: 600;
+    background: #353940;
+  }
+  & .cfr-left .cfr-bar a { color: #95c4ff !important; }
+  @media (max-width: 1120px) {
+    & .cfr-nav .cfr-materials span { display: none; }
+  }
+
+  @media (max-width: 940px) {
+    & .cfr-nav .cfr-logo span,
+    & .cfr-list::before {
+      display: none;
+    }
+  }
+  @media (max-width: 760px) {
+    & .cfr-layout {
+      grid-template-columns: 1fr;
+      grid-template-rows: 55vh 80vh;
+      overflow: auto;
+    }
+    & .cfr-nav {
+      display: flex;
+      gap: 4px;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+    & .cfr-nav :is(.cfr-list, .cfr-id, #cfr-original span, .cfr-profile, .cfr-back) {
+      display: none;
+    }
+    & .cfr-nav .cfr-actions a {
+      padding: 6px;
+    }
+    & .cfr-description {
+      padding: 14px;
+    }
+    & .cfr-bar { scrollbar-width: thin; }
+  }
+  @container (width < 550px) {
+    & .cfr-left .cfr-bar { padding-inline: 4px; gap: 2px; }
+    & .cfr-left .cfr-bar :is(a, button) { padding-inline: 5px; gap: 4px; font-size: 12px; }
+  }
+  @container (width < 445px) {
+    & .cfr-cases .cfr-bar { padding-inline: 4px; gap: 2px; }
+    & .cfr-cases .cfr-bar button { padding-inline: 5px; gap: 4px; font-size: 12px; }
+    & .cfr-cases .cfr-bar button[aria-pressed] { padding-inline: 4px; font-size: 12px; }
+    & .cfr-cases .cfr-bar button[aria-pressed] svg { display: none; }
+  }
+  @container (width < 490px) {
+    & .cfr-left .cfr-bar:has(.cfr-editorial):has(.cfr-show-submissions) svg { display: none; }
+  }
+  @container (width < 415px) {
+    & .cfr-left .cfr-bar svg { display: none; }
+  }
+  @container (width < 390px) {
+    & .cfr-left .cfr-bar:has(.cfr-show-submissions) .cfr-editorial {
+      & span { @apply sr-only; }
+      & svg { display: block; }
+    }
+  }
+  @container (width < 360px) {
+    & .cfr-left .cfr-bar:has(.cfr-show-submissions) .cfr-status {
+      & span { @apply sr-only; }
+      & svg { display: block; }
+    }
+  }
+  @container (width < 290px) {
+    & .cfr-left .cfr-bar :is(a, button) { padding-inline: 2px; }
+  }
+  @container (width < 365px) {
+    & .cfr-case-list { min-width: 54px; padding-left: 3px; }
+  }
+}

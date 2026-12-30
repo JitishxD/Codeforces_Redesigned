@@ -1,0 +1,158 @@
+#cfr-workspace {
+  & .cfr-description {
+    @apply overflow-auto px-4 py-5;
+    & .ttypography {
+      margin: 0 !important;
+      color: inherit;
+    }
+    & .problem-statement {
+      @apply m-0;
+      font:
+        14px/1.5 "Segoe UI",
+        system-ui,
+        sans-serif;
+      color: #d9dde4;
+    }
+    & .header {
+      @apply flex flex-wrap items-start gap-1.5 text-left mb-4;
+      & .title {
+        width: 100%;
+        font-size: 23px;
+        line-height: 1.3;
+        font-weight: 650;
+        letter-spacing: -0.5px;
+        color: white;
+        margin: 0 0 5px;
+      }
+      & :is(.time-limit, .memory-limit, .input-file, .output-file) {
+        @apply m-0 px-2 py-0.5;
+        font-size: 12px;
+        background: #292d34;
+        color: #ced5df;
+        border-radius: 6px;
+      }
+      & .time-limit:has(#cfr-time-help) {
+        @apply relative flex items-center gap-1;
+        & button {
+          @apply grid place-items-center -m-1 p-1;
+          border: 0;
+          background: none;
+          color: #ffc664;
+          cursor: help;
+        }
+        & #cfr-time-help {
+          @apply absolute left-0 top-full box-border;
+          z-index: 2;
+          width: min(360px, 100cqw - 32px);
+          border: 1px solid #54504a;
+          box-shadow: 0 6px 20px #0006;
+        }
+        & button:is(:hover, :focus) + #cfr-time-help, & #cfr-time-help:hover { display: block; }
+      }
+      & :is(.input-standard, .output-standard) {
+        display: none;
+      }
+    }
+    & .section-title {
+      font:
+        600 16px "Segoe UI",
+        system-ui;
+      color: white;
+      margin: 22px 0 8px;
+    }
+    & a {
+      color: #82bdff;
+    }
+    & :is(.MathJax, .MathJax *, .tex-span, mjx-container, .katex) {
+      color: #f1f4ff !important;
+      filter: none !important;
+    }
+    & :is(.tex-span, .tex-formula, .tex-font-style-rm) { font-family: KaTeX_Main, serif; }
+    & .tex-span :is(i, .tex-font-style-it) { font-family: KaTeX_Math, serif; font-style: italic; }
+    & .tex-font-style-sf { font-family: KaTeX_SansSerif, sans-serif; }
+    & :is(.tex-font-style-tt, .verbatim, .sample-test pre) { font-family: KaTeX_Typewriter, var(--mono); }
+    & :is(table, th, code, var, blockquote) { color: inherit; }
+    & :is(.bordertable th, tr:hover td, tr:hover th) { background: #292d34; }
+    & img {
+      max-width: 100%;
+      background-color: white;
+      border-radius: 4px;
+    }
+    & :is(.tt, .verbatim) {
+      background: #30343c;
+      border-color: #41454c;
+      border-radius: 4px;
+      color: #eef0f4;
+    }
+    & .sample-tests :is(.input, .output, .title) {
+      border-color: var(--line);
+    }
+    & .sample-tests .title {
+      font:
+        600 13px "Segoe UI",
+        system-ui;
+      text-transform: none;
+      padding: 7px 12px;
+    }
+    & .sample-tests :is(.input, .output) pre {
+      background: #24272c;
+      padding: 10px 12px;
+      line-height: 1.5;
+      overflow: auto;
+      color: inherit;
+    }
+    & .test-example-line-even {
+      background-color: #30343a;
+    }
+    /* Codeforces positions unmatched case numbers far offscreen, expanding the scroll area. */
+    & .testCaseMarker[style*="1e+20px"] {
+      display: none !important;
+    }
+    & .input-output-copier {
+      color: #b4c8df !important;
+      border: 0;
+    }
+    & .input-output-copier:hover {
+      background: var(--line);
+    }
+  }
+
+  & #cfr-history { overflow: auto; }
+  & .cfr-submissions {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+    color: inherit;
+    & :is(th, td) {
+      text-align: left;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    @container (width < 400px) {
+      & :is(th, td) { padding-inline: 6px; font-size: 12px; }
+      & td:last-child { overflow-wrap: anywhere; }
+    }
+    & th { width: auto !important; color: var(--muted); background: #202227; }
+    & tr:hover td { background: #292d34; }
+    & a { color: #82bdff !important; }
+    & .verdict-accepted { color: #71e1a5; }
+    & :is(.verdict-rejected, .verdict-failed) { color: #ff8c9b; }
+    & .verdict-waiting { color: #ffcc76; }
+  }
+
+  & .cfr-meta {
+    display: contents;
+    & details { @apply flex w-full flex-wrap items-center gap-1.5; }
+    & details[open]::details-content { display: contents; }
+    & > span, & summary, & details span {
+      @apply px-2 py-0.5;
+      color: #ffc664;
+      background: #393227;
+      font-size: 12px;
+      border-radius: 6px;
+    }
+    & summary, & details span { color: #bfccef; background: #293040; }
+    & summary { cursor: pointer; }
+    & button { background: none; color: #9ec9ff; font: inherit; border: 0; cursor: pointer; }
+  }
+}

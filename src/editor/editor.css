@@ -1,0 +1,111 @@
+#cfr-workspace {
+  &.cfr-expanded {
+    & .cfr-layout { display: flex; }
+    & .cfr-right { flex: 1; }
+    & :is(.cfr-left, .cfr-divider, .cfr-cases) { display: none; }
+  }
+  & .cfr-expand[aria-pressed=true] svg:first-child,
+  & .cfr-expand[aria-pressed=false] svg:last-child { display: none; }
+  & .cfr-code {
+    container-type: inline-size;
+    @apply flex-1;
+  }
+  & .cfr-saved {
+    @apply ml-auto mr-2;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  & .cfr-tools {
+    @apply justify-between;
+    height: 32px;
+    & option {
+      background: var(--bar);
+      color: white;
+    }
+  }
+  & .cfr-editor {
+    @apply flex-1 min-h-0;
+  }
+  & .cm-editor {
+    @apply h-full;
+    background: var(--surface);
+    font-size: 13px;
+    &.cm-focused, & .cm-content:focus {
+      outline: none;
+    }
+    & .cm-scroller {
+      font-family: var(--mono);
+      line-height: 18px;
+    }
+    & .cm-gutters {
+      background: var(--surface);
+      color: #8a919d;
+      padding-left: 6px;
+    }
+    & .cm-content {
+      padding: 8px 0;
+    }
+    /* CodeMirror draws selections behind the active line. */
+    & :is(.cm-activeLine, .cm-activeLineGutter) {
+      background: rgb(136 160 204 / 10%);
+    }
+    & .cm-selectionBackground { background: #306eb8; }
+    & .cm-content ::selection { color: white; }
+  }
+  & .cfr-cursor {
+    white-space: nowrap;
+    font-size: 12px;
+    color: var(--muted);
+    padding-left: 12px;
+    border-left: 1px solid #42454c;
+  }
+  & .cfr-tools select {
+    min-width: 0;
+    max-width: min(55%, 330px);
+    text-overflow: ellipsis;
+    margin-right: auto;
+  }
+  & .cfr-tools button:disabled { opacity: .4; cursor: default; }
+  @container (width < 475px) {
+    & .cfr-tools .cfr-copy span { display: none; }
+    & .cfr-tools button { padding-inline: 5px; }
+  }
+  & .cfr-template-dialog {
+    width: min(600px, 88vw);
+    padding: 20px;
+    background: var(--surface);
+    color: inherit;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-sizing: border-box;
+    &::backdrop { background: #0009; }
+    & h2 { margin: 0; font: 600 18px system-ui; }
+    & p { color: var(--muted); margin: 8px 0 14px; }
+    & textarea {
+      box-sizing: border-box;
+      width: 100%;
+      height: 40vh;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      resize: vertical;
+      background: #121417;
+      color: inherit;
+      font: 14px/1.5 var(--mono);
+    }
+    & [role=status] { color: #ff9a9a; }
+    & footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+    & button {
+      cursor: pointer;
+      padding: 7px 10px;
+      background: var(--bar);
+      color: inherit;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      font: 500 13px system-ui;
+      &:hover { background: #353940; }
+    }
+    & .cfr-cancel { margin-left: auto; }
+    & .cfr-save-template { color: #53d695; }
+  }
+}

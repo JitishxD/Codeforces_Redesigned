@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Codeforces notebook</title>
+    <link rel="stylesheet" href="icons.css">
+    <link rel="stylesheet" href="notes.css">
+    <link rel="stylesheet" href="popup.css">
+    <script defer src="popup.js"></script>
+  </head>
+  <body id="cfr-popup">
+    <header>
+      <img src="assets/icons/icon48.png" width="36" height="36" alt="">
+      <h1>Notebook</h1>
+      <a href="https://codeforces.com/problemset" target="_blank" rel="noopener">Problemset <svg data-lucide="arrow-up-right"></svg></a>
+      <button id="settings" aria-controls="preferences" aria-expanded="false" aria-label="Settings" title="Settings">
+        <svg data-lucide="settings"></svg><svg data-lucide="x"></svg>
+      </button>
+    </header>
+    <main class="cfr-notebook"></main>
+    <div id="preferences" hidden>
+      <section aria-labelledby="run-settings">
+        <h2 id="run-settings"><svg data-lucide="play"></svg> Run settings</h2>
+        <label>Open test tab in background <input type="checkbox" role="switch" name="runInBackground" disabled></label>
+        <label>Close test tab after output <input type="checkbox" role="switch" name="closeRunTab" disabled></label>
+      </section>
+      <footer>
+        <span><svg data-lucide="hard-drive"></svg> Local data</span>
+        <button id="import" title="Import a JSON backup"><svg data-lucide="upload"></svg> Import</button>
+        <button id="export" title="Export all saved data to JSON"><svg data-lucide="download"></svg> Export</button>
+        <input type="file" accept=".json,application/json" hidden>
+        <div role="status"></div>
+        <dialog aria-labelledby="import-title" aria-describedby="import-info">
+          <h2 id="import-title">Import backup?</h2>
+          <p id="import-info">Only import a file you trust. Matching data will be replaced. Other saved entries will stay.</p>
+          <form method="dialog">
+            <button autofocus>Cancel</button>
+            <button value="import">Import data</button>
+          </form>
+        </dialog>
+      </footer>
+    </div>
+  </body>
+</html>

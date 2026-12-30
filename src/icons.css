@@ -1,0 +1,11 @@
+:is(#cfr-workspace, #cfr-popup) .cfr-icon {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  &:not([stroke]) { stroke: currentColor; }
+}

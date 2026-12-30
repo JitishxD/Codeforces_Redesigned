@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "Codeforces Redesigned",
+  "version": "0.2.0",
+  "description": "A dark Codeforces workspace with code editing, test cases, submissions and a local notebook.",
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Codeforces notebook",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "assets/icons/icon16.png",
+      "48": "assets/icons/icon48.png",
+      "128": "assets/icons/icon128.png"
+    }
+  },
+  "background": { "service_worker": "worker.js" },
+  "permissions": ["storage"],
+  "web_accessible_resources": [
+    {
+      "resources": ["editor.js", "assets/icons/icon48.png", "assets/katex-fonts/*.woff2"],
+      "matches": ["https://codeforces.com/*"]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://codeforces.com/*"],
+      "css": ["site.css"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://codeforces.com/problemset/problem/*/*",
+        "https://codeforces.com/contest/*/problem/*",
+        "https://codeforces.com/gym/*/problem/*",
+        "https://codeforces.com/group/*/contest/*/problem/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_end",
+      "css": ["fonts.css", "content.css"]
+    },
+    {
+      "matches": ["https://codeforces.com/*/submit*", "https://codeforces.com/*/customtest*"],
+      "js": ["ace.js"],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://codeforces.com/*/submit*", "https://codeforces.com/*/customtest*"],
+      "js": ["form.js"]
+    }
+  ]
+}

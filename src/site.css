@@ -1,0 +1,86 @@
+/* Leave verification pages and the problem's Original view untouched. */
+@media screen {
+  html:has(body > #body):not(:has(body > #cfr-workspace)) {
+    color-scheme: dark;
+    --border-color: #393e48;
+    --notice-color: #aab1bf;
+    --muted-color: #aab1bf;
+    --success-color: #63dca0;
+    --error-color: #ff8797;
+    --highlighted-blue-color: #203953;
+    --highlighted-green-color: #1c3a31;
+    background: #101114;
+    & body {
+      background: #101114 !important;
+      color: #e2e5eb;
+      font-family: "Segoe UI", system-ui, sans-serif;
+    }
+    & #body {
+      & :is(.roundbox, .datatable, .sidebox, .comment, .topic, .source, .info, .alert, .tabs, .tab, .table-form) {
+        background: #1a1c20 !important;
+        color: #e2e5eb;
+        border-color: var(--border-color) !important;
+      }
+      & :is(.roundbox, .datatable, .sidebox) { border-radius: 10px; }
+      & :is(.caption, .ttypography, .ttypography :is(h1,h2,h3,h4,h5), .second-level-menu, .contest-state-phase, .contest-state-regular, .MathJax, .MathJax *) {
+        color: #e2e5eb !important;
+        border-color: var(--border-color);
+      }
+      & #header a[href="/"] img { background: #fff; border-radius: 7px; padding: 3px 6px; }
+      & :is(.menu-box, .second-level-menu-list, .datatable th, .table-form .field-name) {
+        background: #22252a !important;
+        border-color: var(--border-color) !important;
+        color: #e2e5eb !important;
+      }
+      & :is(.second-level-menu, .second-level-menu-list li, .menu-list li, .datatable, .ttypography table, #footer) {
+        border-color: var(--border-color) !important;
+      }
+      & a:not(.rated-user, .rated-user *, [class*="user-"]) { color: #95c4ff !important; text-decoration-color: #63758c; }
+      & :is(.menu-list, .second-level-menu-list) li a { color: #d5dbe5 !important; }
+      & :is(.menu-list, .second-level-menu-list) li.current { border-bottom: 2px solid #53d695 !important; }
+      & :is(.menu-list, .second-level-menu-list) li.current a { color: #74e4ad !important; }
+      & a:hover { text-decoration: underline; }
+      & :is(.notice, .muted, .small, .format-time) { color: #b5bdca; }
+      & .user-black, & .user-legendary::first-letter { color: #f1f3f7 !important; }
+      & .user-blue { color: #819cff !important; }
+      & .user-cyan { color: #51d8d7 !important; }
+      & .user-green { color: #62d389 !important; }
+      & .user-violet { color: #c692ff !important; }
+      & .user-gray { color: #acb4bf !important; }
+      & :is(.user-red, .user-legendary) { color: #ff6578 !important; }
+      & :is(.datatable, .problems, .ttypography, .table-form, .standings) :is(th,td) {
+        border-color: var(--border-color) !important;
+        color: #dbe0e8;
+      }
+      & :is(.datatable, .problems, .standings) tr > td { background-color: #1a1c20; }
+      & :is(.datatable, .problems, .standings) tr:nth-child(even) > td { background-color: #202328; }
+      & :is(.datatable, .problems, .standings, .ttypography) tr:hover > td { background-color: #2a303a; }
+      & :is(.accepted-problem, .accepted-problem td, .highlighted-row td, .verdict-accepted, .cell-accepted) {
+        background-color: #183a30 !important;
+        color: #71e1a5 !important;
+      }
+      & :is(.rejected-problem, .rejected-problem td, .cell-rejected) { background-color: #41252c !important; }
+      & :is(.verdict-rejected, .verdict-failed, .error, .red-link) { color: #ff8c9b !important; }
+      & :is(.verdict-waiting, .warning) { color: #ffcc76 !important; }
+      & :is(pre, code, .tt, .tag-box, .filter-box, .test-example-line-even, .highlight) {
+        background-color: #292d35 !important;
+        color: #e3e8f2 !important;
+        border-color: #434955 !important;
+      }
+      & :is(input:not([type=hidden]), select, textarea, button):not(.ace_text-input) {
+        color: #f2f4fa;
+        background-color: #262a32;
+        border: 1px solid #505764;
+        border-radius: 5px;
+        accent-color: #53d695;
+      }
+      & :is(input[type=submit], button[type=submit], .submit) {
+        color: #62de9e !important;
+        background: #282d34 !important;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      & :focus-visible { outline: 2px solid #82bcff; outline-offset: 2px; }
+    }
+  }
+}
